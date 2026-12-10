@@ -554,7 +554,7 @@ linkml_meta = LinkMLMeta({'annotations': {'graph_hierarchy': {'tag': 'graph_hier
                   'reproschema': {'prefix_prefix': 'reproschema',
                                   'prefix_reference': 'http://schema.repronim.org/'},
                   'schema': {'prefix_prefix': 'schema',
-                             'prefix_reference': 'http://schema.org/'},
+                             'prefix_reference': 'https://schema.org/'},
                   'sio': {'prefix_prefix': 'sio',
                           'prefix_reference': 'http://semanticscience.org/ontology/sio.owl#'},
                   'xsd': {'prefix_prefix': 'xsd',

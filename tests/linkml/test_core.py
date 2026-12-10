@@ -9,6 +9,7 @@ the comparison against legacy prov-based output lives in
 tests/linkml/test_parity.py once tasks 5-7 land.
 """
 from __future__ import annotations
+import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Literal, URIRef
@@ -117,6 +118,41 @@ def test_critical_nidm_prefixes_present():
         "ants",
     ):
         assert prefix in bound, f"missing critical prefix {prefix!r}"
+
+
+# A prefix declared both by the writer (NAMESPACES) and by the LinkML schema
+# must expand to the same IRI.  RDF compares IRIs as strings, so a mismatch
+# (e.g. http vs https) makes queries built from the schema's prefixes miss
+# every term the writer emits, without raising.
+_SCHEMA_JSON = (
+    Path(__file__).resolve().parents[2]
+    / "src"
+    / "nidm"
+    / "linkml"
+    / "schema"
+    / "nidm_schema.json"
+)
+_SCHEMA_PREFIXES = json.loads(_SCHEMA_JSON.read_text(encoding="utf-8"))["prefixes"]
+# Known mismatch, left for a separate decision on which IRI is correct.
+_KNOWN_PREFIX_MISMATCHES = {"dicom"}
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        pytest.param(
+            p,
+            marks=pytest.mark.xfail(
+                strict=True, reason="writer and schema disagree on the dicom IRI"
+            ),
+        )
+        if p in _KNOWN_PREFIX_MISMATCHES
+        else p
+        for p in sorted(set(NAMESPACES) & set(_SCHEMA_PREFIXES))
+    ],
+)
+def test_writer_and_schema_prefixes_agree(prefix):
+    assert str(NAMESPACES[prefix]) == _SCHEMA_PREFIXES[prefix]
 
 
 def test_add_namespace_then_lookup():

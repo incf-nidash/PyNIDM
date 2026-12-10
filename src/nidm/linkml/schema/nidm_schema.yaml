@@ -30,7 +30,7 @@ prefixes:
   ilx:    http://uri.interlex.org/
   dicom:  http://uri.interlex.org/dicom/uris/terms/
   dcat:   http://www.w3.org/ns/dcat#
-  schema: http://schema.org/
+  schema: https://schema.org/
   reproschema: http://schema.repronim.org/
   fsl:    http://purl.org/nidash/fsl#
   freesurfer: https://surfer.nmr.mgh.harvard.edu/
